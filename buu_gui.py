@@ -85,8 +85,8 @@ class Tracker:
 
     def batch(self, text):
         """Kiểm tra hàng loạt; trả hai danh sách có và không có theo thứ tự nhập."""
-        parts = re.split(r"[\s,]+", str(text).strip())
-        if not parts or parts == [""]:
+        parts = [part for part in re.split(r"[\s,]+", str(text).strip()) if part]
+        if not parts:
             raise ValueError("Chưa nhập số hiệu nào")
         codes = [check_code(part) for part in parts]
         found = []
